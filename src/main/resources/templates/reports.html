@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Reports</title>
+</head>
+<body>
+<h1>Reports (Customer ID: <span th:text="${customerId}"></span>)</h1>
+
+<table border="1" cellpadding="8">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>제목</th>
+        <th>상태</th>
+        <th>PDF</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="r : ${reports}">
+        <td th:text="${r.reportId}">1</td>
+        <td th:text="${r.reportTitle}">title</td>
+        <td th:text="${r.reportStatus}">DRAFT</td>
+        <td>
+            <span th:if="${r.pdfPath == null}">-</span>
+            <span th:if="${r.pdfPath != null}" th:text="${r.pdfPath}"></span>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<p>
+    <a th:href="@{/customers}">← 고객사 목록으로</a>
+</p>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<section>
+    <h2>Customers</h2>
+
+    <form th:action="@{/logout}" method="post" style="margin-bottom:16px;">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+        <button type="submit">Logout</button>
+    </form>
+
+    <td>
+        <a th:href="@{/customers/{id}/reports(id=${c.customerId})}"
+           th:text="${c.customerName}">A사</a>
+    </td>
+</section>

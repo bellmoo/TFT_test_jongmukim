@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title th:text="${title}">Title</title>
+</head>
+<body>
+
+<header>
+    <h1>정기점검</h1>
+    <hr/>
+</header>
+
+<!-- ✅ 여기(frament name: layout)에 페이지 내용(content)이 꽂힘 -->
+<main th:fragment="layout(content)">
+    <div th:replace="${content}"></div>
+</main>
+
+<footer>
+    <hr/>
+    <small>© CUBRID</small>
+</footer>
+
+</body>
+</html>
